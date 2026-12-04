@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Portal Across the Miles ✨ Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Stars & Floating Sky Lanterns -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Controls & Happy Birthday Song Switcher -->
+  <header id="top-bar" class="top-bar hidden">
+    <button id="replay-btn" class="glass-pill" type="button" title="Replay portal opening animation">
+      <span class="pill-icon">↻</span>
+      <span>Replay Portal</span>
+    </button>
+
+    <div class="music-dock">
+      <button id="music-toggle-btn" class="glass-pill music-pill" type="button" title="Play or pause birthday song">
+        <span id="music-play-icon">⏸️</span>
+        <span id="music-track-label" class="music-track-label">Happy Birthday</span>
+      </button>
+      <button id="music-next-btn" class="glass-pill icon-only-pill" type="button" title="Switch birthday song vibe">
+        ⏭️
+      </button>
+      <button id="sound-mute-btn" class="glass-pill icon-only-pill" type="button" title="Mute or unmute all audio">
+        <span id="sound-icon">🔊</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Pre-Portal Intro Overlay -->
+  <section id="intro-overlay" class="intro-overlay">
+    <div class="intro-content">
+      <div class="mandala-emblem" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="mandala-svg">
+          <circle cx="100" cy="100" r="88" class="rune-line outer-ring" />
+          <circle cx="100" cy="100" r="72" class="rune-line dashed-ring" />
+          <rect x="49" y="49" width="102" height="102" class="rune-line square-a" />
+          <rect x="49" y="49" width="102" height="102" class="rune-line square-b" />
+          <circle cx="100" cy="100" r="36" class="rune-line inner-ring" />
+        </svg>
+        <div class="emblem-core-glow"></div>
+      </div>
+
+      <div id="intro-lines" class="intro-lines"></div>
+
+      <button id="open-portal-btn" class="sling-btn" type="button">
+        <span class="sling-btn-text">✨ Open the Portal</span>
+      </button>
+      <p class="intro-hint">Tap to summon golden sparks &amp; birthday music 🎶</p>
+    </div>
+  </section>
+
+  <!-- Main Experience -->
+  <main id="main-stage" class="main-stage">
+    <!-- Hero Circular Portal Section -->
+    <section class="hero-portal-section">
+      <div id="portal-stage" class="portal-stage">
+        <canvas id="portal-canvas"></canvas>
+        <div id="orbit-sigils" class="orbit-sigils hidden" aria-label="Birthday runes around the portal"></div>
+      </div>
+
+      <p id="spark-hint" class="spark-hint hidden">
+        ✨ Touch around the circle to weave golden sparks • Tap any glowing rune
+      </p>
+
+      <!-- Mobile Sigil Dock -->
+      <div id="sigil-dock" class="sigil-dock hidden"></div>
+
+      <!-- Birthday Title Reveal -->
+      <div id="hero-greeting" class="hero-greeting hidden">
+        <p class="eyebrow-tag">ACROSS MILES &amp; MULTIVERSES</p>
+        <h1 id="birthday-headline" class="birthday-headline">Happy Birthday ✨</h1>
+        <p id="birthday-subheadline" class="birthday-subheadline"></p>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Sections -->
+    <section id="interactive-deck" class="interactive-deck hidden">
+      <!-- 1. Blow the Candles & Cut the Cake Ceremony! -->
+      <article class="mystic-card cake-ceremony-card">
+        <div class="ceremony-steps" aria-label="Birthday cake steps">
+          <span id="step-pill-blow" class="step-pill active">1. Blow Candles 🎙️🕯️</span>
+          <span class="step-arrow">→</span>
+          <span id="step-pill-cut" class="step-pill">2. Cut the Cake 🔪🎂</span>
+        </div>
+
+        <h2 id="cake-title" class="card-title">Make a Wish &amp; Blow Out the Candles 🕯️</h2>
+        <p id="cake-instruction" class="card-desc">
+          Turn on your microphone and <strong>blow gently toward your screen</strong> — when your blowing breath puts out the flames, you’ll unlock the golden knife to cut your cake!
+        </p>
+
+        <!-- Song Switcher Pills -->
+        <div id="song-selector-row" class="song-selector-row"></div>
+
+        <!-- Interactive Luxury Cake Canvas -->
+        <div class="cake-canvas-wrap">
+          <canvas id="cake-canvas"></canvas>
+        </div>
+
+        <!-- Live Microphone Breath / Slice Progress Meter -->
+        <div id="meter-wrap" class="meter-wrap hidden">
+          <div class="meter-header">
+            <span id="meter-label">🎙️ Listening for your blow... Blow steadily!</span>
+            <span id="meter-pct">0%</span>
+          </div>
+          <div class="meter-track">
+            <div id="meter-fill" class="meter-fill"></div>
+          </div>
+        </div>
+
+        <!-- Strict Step-by-Step Ceremony Controls -->
+        <div id="cake-controls" class="cake-controls">
+          <button id="mic-blow-btn" class="gold-action-btn pulse-cta-btn" type="button">
+            🎙️ Tap to Enable Mic &amp; Blow Candles
+          </button>
+
+          <!-- Only shown if browser blocks/lacks mic permission so she never gets stuck -->
+          <button id="fallback-blow-btn" class="text-link-btn hidden" type="button">
+            Mic unavailable on this device? Tap here to blow 💨
+          </button>
+
+          <!-- Shown ONLY in Step 2 (after blowing is detected!) -->
+          <button id="auto-slice-btn" class="text-link-btn hidden" type="button">
+            Or tap here to slice with magic ✨
+          </button>
+
+          <button id="relight-btn" class="text-link-btn hidden" type="button">
+            ↺ Relight candles &amp; do it again
+          </button>
+        </div>
+
+        <p id="cake-status-msg" class="cake-status-msg hidden"></p>
+      </article>
+
+      <!-- 2. Burn Today's Bad Vibes Into Golden Sparks -->
+      <article class="mystic-card">
+        <div class="card-badge">MOOD RESET • DOCTOR STRANGE SPELL</div>
+        <h2 class="card-title">Toss Today’s Rough Moments Into the Sparks 🔥</h2>
+        <p class="card-desc">
+          Had an exhausting or unfair day? Pick whatever bothered you (or type your own) and hurl it straight into the Sling Ring — watch it explode into golden stardust.
+        </p>
+
+        <div id="vibe-chips" class="vibe-chips"></div>
+
+        <form id="custom-vibe-form" class="custom-vibe-form">
+          <input
+            id="custom-vibe-input"
+            type="text"
+            maxlength="60"
+            placeholder="Or type whatever ruined your mood today..."
+            autocomplete="off"
+          />
+          <button type="submit" class="gold-action-btn">
+            <span>Burn Into Sparks ✨</span>
+          </button>
+        </form>
+
+        <div id="vibe-feedback" class="vibe-feedback hidden" role="status" aria-live="polite">
+          <span id="vibe-feedback-text"></span>
+          <span id="vibe-counter" class="vibe-counter"></span>
+        </div>
+      </article>
+
+      <!-- 3. Personal Letter From Far Away -->
+      <article id="letter-section" class="mystic-card letter-card">
+        <div class="card-badge">FROM FAR AWAY • FOR YOU</div>
+        <h2 class="card-title">A Little Note Through the Portal 💌</h2>
+
+        <div id="envelope-closed" class="envelope-closed">
+          <p class="envelope-prompt">Sealed with golden sparks — tap to open your birthday note</p>
+          <button id="open-letter-btn" class="gold-action-btn" type="button">
+            <span>Open Birthday Note ✨</span>
+          </button>
+        </div>
+
+        <div id="letter-open" class="letter-paper hidden">
+          <p id="letter-greeting" class="letter-greeting"></p>
+          <div id="letter-body" class="letter-body"></div>
+          <div class="letter-footer">
+            <p id="letter-signoff" class="letter-signoff"></p>
+            <p id="letter-sender" class="letter-sender"></p>
+          </div>
+        </div>
+      </article>
+
+      <footer class="page-footer">
+        <p>Crafted with Sling-Ring sparks, cake &amp; warm wishes just for your birthday ✨</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Modal for Orbiting Sigil Messages -->
+  <div id="sigil-modal" class="sigil-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="sigil-modal-backdrop" class="sigil-modal-backdrop"></div>
+    <div class="sigil-modal-card">
+      <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="Close message">✕</button>
+      <div id="modal-icon" class="modal-icon">✨</div>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-body" class="modal-body"></p>
+      <button id="modal-spark-btn" class="gold-action-btn modal-spark-btn" type="button">
+        <span>Send More Sparks ✨</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="music.js"></script>
+  <script src="portal.js"></script>
+  <script src="cake.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
