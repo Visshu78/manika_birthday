@@ -5,8 +5,8 @@
 
 window.BIRTHDAY_CONFIG = {
   // Set e.g. "Ananya" to show "Happy Birthday, Ananya ✨", or leave ""
-  friendName: "",
-  senderName: "Your Friend From Far Away",
+  friendName: "Manika",
+  senderName: "Vishal",
 
   // Optional: If you want to add any MP3 song (e.g. put "birthday.mp3" in assets/),
   // uncomment the example below and it becomes the #1 song automatically!
